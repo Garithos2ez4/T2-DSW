@@ -85,13 +85,18 @@ public class StudentService : IStudentService
             _context.Students.Add(student);
             await _context.SaveChangesAsync();
 
-            // Verificar que todos los cursos seleccionados existan antes de asignar
-            var existingCourseCount = await _context.Courses
-                .CountAsync(c => distinctCourseIds.Contains(c.Id));
+            // Verificar los IDs recibidos después de guardar el estudiante,
+            // pero antes de confirmar la transacción.
+            var existingCourseIds = await _context.Courses
+                .Where(c => distinctCourseIds.Contains(c.Id))
+                .Select(c => c.Id)
+                .ToListAsync();
 
-            if (existingCourseCount != distinctCourseIds.Count)
+            var missingCourseIds = distinctCourseIds.Except(existingCourseIds).ToList();
+            if (missingCourseIds.Count > 0)
             {
-                throw new InvalidOperationException("Uno o más cursos seleccionados no existen en la base de datos.");
+                throw new InvalidOperationException(
+                    $"Uno o más cursos seleccionados no existen en la base de datos. IDs: {string.Join(", ", missingCourseIds)}.");
             }
 
             // Paso 2: Insertar las asignaciones en StudentCourses dentro de la misma transacción
@@ -112,7 +117,11 @@ public class StudentService : IStudentService
         catch (Exception ex)
         {
             await transaction.RollbackAsync();
-            _logger.LogError(ex, "Error en la transacción al registrar al estudiante {Email}. Se realizó Rollback.", normalizedEmail);
+            // El rollback revierte SQL Server, pero no el estado de las entidades en EF Core.
+            _context.ChangeTracker.Clear();
+            _logger.LogError(ex,
+                "Error al registrar al estudiante. Se realizó Rollback. IDs de cursos recibidos: {CourseIds}",
+                string.Join(", ", distinctCourseIds));
             return (false, $"No se pudo completar el registro. Se revirtió la transacción: {ex.Message}", null);
         }
     }
