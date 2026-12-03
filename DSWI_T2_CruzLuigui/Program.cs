@@ -14,25 +14,17 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Inyección de dependencias (Interfaces y Servicios)
 builder.Services.AddScoped<IStudentService, StudentService>();
-builder.Services.AddScoped<ICourseService, CourseService>();
+// builder.Services.AddScoped<ICourseService, CourseService>(); // Oculto (Pregunta 02)
 
-// MVC + Web API + Swagger
+// MVC
 builder.Services.AddControllersWithViews();
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// builder.Services.AddEndpointsApiExplorer(); // Oculto (Pregunta 02)
+// builder.Services.AddSwaggerGen(); // Oculto (Pregunta 02)
 
 var app = builder.Build();
 
 // Pipeline HTTP
-if (app.Environment.IsDevelopment())
-{
-    app.UseSwagger();
-    app.UseSwaggerUI(options =>
-    {
-        options.SwaggerEndpoint("/swagger/v1/swagger.json", "DSWI T2 - Courses Web API v1");
-    });
-}
-else
+if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
@@ -45,7 +37,7 @@ app.UseAuthorization();
 
 app.MapStaticAssets();
 
-app.MapControllers();
+// app.MapControllers(); // Oculto (Pregunta 02)
 
 app.MapControllerRoute(
     name: "default",

@@ -485,3 +485,10 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Ocultar Pregunta 02 (Web API Cursos) del repositorio remoto
+DSWI_T2_CruzLuigui/Controllers/Api/
+DSWI_T2_CruzLuigui/DTOs/
+DSWI_T2_CruzLuigui/Services/Interfaces/ICourseService.cs
+DSWI_T2_CruzLuigui/Services/CourseService.cs
+DSWI_T2_CruzLuigui/CoursesApi.http
