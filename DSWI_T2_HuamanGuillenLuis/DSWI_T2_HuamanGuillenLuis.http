@@ -1,0 +1,6 @@
+@DSWI_T2_HuamanGuillenLuis_HostAddress = http://localhost:5147
+
+GET {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
