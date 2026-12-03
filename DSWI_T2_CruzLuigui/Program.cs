@@ -14,12 +14,9 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 // Inyección de dependencias (Interfaces y Servicios)
 builder.Services.AddScoped<IStudentService, StudentService>();
-// builder.Services.AddScoped<ICourseService, CourseService>(); // Oculto (Pregunta 02)
 
 // MVC
 builder.Services.AddControllersWithViews();
-// builder.Services.AddEndpointsApiExplorer(); // Oculto (Pregunta 02)
-// builder.Services.AddSwaggerGen(); // Oculto (Pregunta 02)
 
 var app = builder.Build();
 
@@ -36,8 +33,6 @@ app.UseRouting();
 app.UseAuthorization();
 
 app.MapStaticAssets();
-
-// app.MapControllers(); // Oculto (Pregunta 02)
 
 app.MapControllerRoute(
     name: "default",

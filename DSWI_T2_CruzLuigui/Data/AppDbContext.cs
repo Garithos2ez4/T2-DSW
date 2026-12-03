@@ -22,11 +22,6 @@ public partial class AppDbContext : DbContext
 
     public virtual DbSet<StudentCourse> StudentCourses { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        // La cadena de conexión se configura mediante Inyección de Dependencias en Program.cs
-    }
-
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         modelBuilder.Entity<Course>(entity =>
