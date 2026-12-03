@@ -1,0 +1,76 @@
+@model DSWI_T2_CruzLuigui.ViewModels.StudentCreateViewModel
+
+@{
+    ViewData["Title"] = "Registrar Estudiante";
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">Registrar Nuevo Estudiante y Asignar Cursos</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label fw-semibold"></label>
+                        <input asp-for="Name" class="form-control" placeholder="Ej. Luigui Cruz" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="DateOfBirth" class="form-label fw-semibold"></label>
+                            <input asp-for="DateOfBirth" type="date" asp-format="{0:yyyy-MM-dd}" class="form-control" />
+                            <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold"></label>
+                            <input asp-for="Email" type="email" class="form-control" placeholder="ejemplo@cibertec.edu.pe" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="SelectedCourseIds" class="form-label fw-semibold d-block"></label>
+                        <div class="row g-2">
+                            @foreach (var course in Model.AvailableCourses)
+                            {
+                                var isChecked = Model.SelectedCourseIds.Contains(course.Id);
+                                <div class="col-md-6">
+                                    <div class="form-check border rounded p-3 h-100">
+                                        <input class="form-check-input ms-0 me-2"
+                                               type="checkbox"
+                                               name="SelectedCourseIds"
+                                               value="@course.Id"
+                                               id="course_@course.Id"
+                                               @(isChecked ? "checked" : null) />
+                                        <label class="form-check-label fw-semibold" for="course_@course.Id">
+                                            @course.Name <span class="badge bg-secondary">@course.Credit cr.</span>
+                                        </label>
+                                        @if (!string.IsNullOrWhiteSpace(course.Description))
+                                        {
+                                            <div class="small text-muted mt-1 ps-4">@course.Description</div>
+                                        }
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                        <span asp-validation-for="SelectedCourseIds" class="text-danger small d-block mt-1"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Volver al Listado</a>
+                        <button type="submit" class="btn btn-success px-4">Guardar con Transacción</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
