@@ -1,6 +1,38 @@
 @DSWI_T2_HuamanGuillenLuis_HostAddress = http://localhost:5147
 
-GET {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/weatherforecast/
+# listar cursos
+GET {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/api/Courses
 Accept: application/json
+
+###
+
+# buscar por id
+GET {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/api/Courses/1
+Accept: application/json
+
+###
+
+# crear curso
+POST {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/api/Courses
+Content-Type: application/json
+
+{
+  "name": "Base de datos",
+  "credit": 4,
+  "description": "Consultas SQL"
+}
+
+###
+
+# actualizar curso
+PUT {{DSWI_T2_HuamanGuillenLuis_HostAddress}}/api/Courses/1
+Content-Type: application/json
+
+{
+  "id": 1,
+  "name": "Matematica basica",
+  "credit": 5,
+  "description": "Curso actualizado"
+}
 
 ###
